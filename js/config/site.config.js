@@ -31,7 +31,7 @@ export const siteConfig = {
   },
 
   partials: {
-    watch: "partials/watch.html",
+    watch: "partials/watch.html?v=20261129-new-channel",
     listen: "partials/listen.html",
     explore: "partials/explore.html",
     games: "partials/games.html?v=20261112-private-christmas",
@@ -39,10 +39,10 @@ export const siteConfig = {
   },
 
   content: {
-    stories: "content/stories.json",
+    stories: "content/stories.json?v=20261129-new-channel",
     characters: "content/characters.json?v=20261027-local-speed1",
     gallery: "content/gallery.json?v=20261027-local-speed1",
-    socialLinks: "content/social-links.json",
+    socialLinks: "content/social-links.json?v=20261129-new-channel",
     audioLibrary: "content/audio-library.json?v=20261025-series2",
   },
 
