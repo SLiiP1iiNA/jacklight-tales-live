@@ -310,3 +310,15 @@ button{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-weight:600}
  .craft-mode .paged-colours .palette{gap:4px;padding:3px}
  .paged-colours{gap:6px;grid-template-columns:minmax(0,1fr) 54px}
 }
+
+/* Distinct paint tools and a player-paced lantern finish. */
+.drawing-wrap[data-tool="fill"] [data-region]{cursor:pointer}
+.drawing-wrap[data-tool="brush"] [data-region]{cursor:crosshair}
+.drawing-wrap[data-tool="erase"] [data-region]{cursor:cell}
+#lantern-review{width:min(480px,94vw);max-height:92vh;overflow:auto;text-align:center}
+#lantern-review-art{height:min(34vh,250px);margin:12px auto}
+#lantern-review-art svg{width:100%;height:100%}
+#lantern-review .dialog-actions{justify-content:center;flex-wrap:wrap}
+#market-view[data-placing=true] .creation:disabled{opacity:1}
+#market-view.can-undo-decoration .scene-footer .scene-actions{display:none}
+#tree-undo{margin-top:20px}

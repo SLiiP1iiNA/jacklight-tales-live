@@ -58,7 +58,7 @@ function cleanArt(value,type) {
  const art=blank(), ids=new Set(defs[type].regions.map(r=>r.id));
  if (!value || typeof value!=='object') return art;
  for (const [id,c] of Object.entries(value.fills||{})) if(ids.has(id)&&/^#[0-9a-f]{6}$/i.test(c))art.fills[id]=c;
- if(Array.isArray(value.strokes))art.strokes=value.strokes.slice(-100).filter(s=>ids.has(s.region)&&/^#[0-9a-f]{6}$/i.test(s.colour)&&[8,18,34].includes(s.size)&&Array.isArray(s.points)).map(s=>({...s,points:s.points.slice(0,700).filter(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<2000))})).filter(s=>s.points.length);
+ if(Array.isArray(value.strokes))art.strokes=value.strokes.slice(-100).filter(s=>s&&typeof s==='object'&&ids.has(s.region)&&/^#[0-9a-f]{6}$/i.test(s.colour)&&[8,18,34].includes(s.size)&&Array.isArray(s.points)).map(s=>({...s,points:s.points.slice(0,700).filter(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<2000))})).filter(s=>s.points.length);
  return art;
 }
 let state={version:1,drafts:{},placements:{},edits:{},placementUndo:null}, storageOK=true;
@@ -107,9 +107,9 @@ function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="current
 mount.innerHTML='<div id="scene-stage"><div id="scene-camera"><div id="scene-world"><img id="scene-image" alt="" fetchpriority="high" decoding="async"><div id="scene-items"></div></div></div><canvas id="snow" aria-hidden="true"></canvas></div>'+
  '<header class="scene-header"><div class="world-brand"><span>JackLight Tales</span><strong>The Whispering Woods</strong></div><nav aria-label="World controls"><button id="crossroads" class="world-control" aria-label="Return to the crossroads">'+icon('home')+'</button><button id="places" class="world-control labelled-control" aria-label="Open the woodland paths">'+icon('map')+'<span>Explore</span></button><button id="settings" class="world-control" aria-label="Open settings">'+icon('settings')+'</button></nav></header>'+
  '<button id="stop-walk" hidden>Wait, Barnaby</button><footer class="scene-footer"><div class="place-caption"><span class="season-label">A Christmas made by you</span><h1 id="place-title"></h1></div><p id="scene-message" aria-live="polite"></p><div class="scene-actions" id="scene-actions"></div></footer>'+
- '<dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-head"><div><p class="eyebrow">Make yourself comfortable</p><h2 id="settings-title">Your visit</h2></div><button data-close="settings-dialog" aria-label="Close settings">✕</button></div><div class="setting-row"><div><strong>Music &amp; Luna</strong><p>Gentle music and a familiar voice.</p></div><button id="sound" aria-pressed="false">Sound off</button></div><div class="setting-row"><div><strong>Gentle mode</strong><p>No falling snow or animated journeys.</p></div><button id="calm" aria-label="Gentle mode" aria-pressed="'+calm+'">'+(calm?'On':'Off')+'</button></div><div class="setting-row"><div><strong>Light mode</strong><p>Less snow and softer effects for smoother play.</p></div><button id="light-mode" aria-label="Light mode" aria-pressed="'+light+'">'+(light?'On':'Off')+'</button></div><p class="visit-note">Your colours stay saved in this browser.<br>Private preview · not released.</p></dialog>'+
+ '<dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-head"><div><p class="eyebrow">Make yourself comfortable</p><h2 id="settings-title">Your visit</h2></div><button data-close="settings-dialog" aria-label="Close settings">✕</button></div><div class="setting-row"><div><strong>Music &amp; Luna</strong><p>Gentle music and a familiar voice.</p></div><button id="sound" aria-pressed="false">Sound off</button></div><div class="setting-row"><div><strong>Gentle mode</strong><p>No falling snow or animated journeys.</p></div><button id="calm" aria-label="Gentle mode" aria-pressed="'+calm+'">'+(calm?'On':'Off')+'</button></div><div class="setting-row"><div><strong>Light mode</strong><p>Less snow and softer effects for smoother play.</p></div><button id="light-mode" aria-label="Light mode" aria-pressed="'+light+'">'+(light?'On':'Off')+'</button></div><p class="visit-note">Your colours stay saved in this browser.<br>Private preview · not released.</p><a class="visit-home" href="../../index.html">Back to JackLight Tales</a></dialog>'+
  '<dialog class="dialog" id="places-dialog" aria-labelledby="places-title"><div class="dialog-head"><div><p class="eyebrow">Follow your curiosity</p><h2 id="places-title">Where shall we go?</h2></div><button class="close" data-close="places-dialog" aria-label="Close places">✕</button></div><div class="place-grid">'+[['crossroads','Our woodland paths'],['home','Inside our burrow'],['market','The village'],['square','Our Christmas tree'],['approach','Alder’s shop']].map(([id,t])=>'<button class="place-card" data-go="'+id+'"><img loading="lazy" src="'+ASSETS+scenes[id].file+'.webp" alt=""><strong>'+t+'</strong></button>').join('')+'</div></dialog>'+
- '<dialog class="dialog" id="activities-dialog" aria-labelledby="activities-title"><div class="dialog-head"><div><p class="eyebrow">Something made by you</p><h2 id="activities-title">A gift for our tree</h2><p>Choose a decoration to make your own.</p></div><button class="close" data-close="activities-dialog" aria-label="Close decorations">✕</button></div><div class="activity-grid" id="activity-cards"></div></dialog>'+
+ '<dialog class="dialog" id="activities-dialog" aria-labelledby="activities-title"><div class="dialog-head"><div><p class="eyebrow">Something made by you</p><h2 id="activities-title">A gift for our tree</h2><p>Choose a decoration to make your own.</p></div><button class="close" data-close="activities-dialog" aria-label="Close decorations">✕</button></div><div class="activity-grid" id="activity-cards"></div><div id="tree-undo" class="dialog-actions"></div></dialog>'+
  '<dialog class="dialog" id="paint-dialog" aria-labelledby="paint-title"><header class="paint-heading"><div><h2 id="paint-title"></h2><p>Tap to fill. Brush marks stay inside the piece you start on.</p></div><button data-close="paint-dialog" aria-label="Keep picture and close">✕</button></header><div class="paint-layout"><aside class="paintbox" aria-label="Paintbox"><div class="paint-colours"><p class="paintbox-label">Your colours</p><div class="palette">'+palette.map(([name,c])=>'<button class="swatch" style="--paint:'+c+'" data-colour="'+c+'" aria-label="'+name+'" aria-pressed="'+(c===colour)+'"></button>').join('')+'</div><label class="custom-colour">Mix your own colour <input id="custom-colour" type="color" value="'+colour+'" aria-label="Choose any colour"></label></div><div class="paint-tools"><button data-tool="fill" aria-label="Fill a piece" aria-pressed="true">Fill</button><button data-tool="brush" aria-label="Paint with a brush" aria-pressed="false">Brush</button><button data-tool="erase" aria-label="Clear a piece" aria-pressed="false">Clear</button><div class="brush-size" aria-label="Brush size" hidden>'+[8,18,34].map((n,i)=>'<button data-size="'+n+'" aria-label="'+['Small','Medium','Large'][i]+' brush" aria-pressed="'+(n===size)+'">'+['•','●','⬤'][i]+'</button>').join('')+'</div></div><div class="paint-history"><div class="history-tools"><button id="undo">Undo</button><button id="redo">Redo</button></div><button id="reset-picture">Start again</button></div></aside><div class="paper-desk"><div class="drawing-wrap" id="drawing"></div></div></div><footer class="paint-footer"><p id="paint-status" aria-live="polite"></p><div><button id="save-picture">Save a picture</button><button id="finish" class="gold"></button></div></footer></dialog>'+
  '<dialog class="dialog" id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">A fresh sheet?</h2><p>This clears this picture. You can still use Undo afterwards.</p><div class="dialog-actions"><button data-close="reset-dialog">Keep painting</button><button id="confirm-reset" class="gold">Start again</button></div></dialog>'+
  '<dialog class="dialog" id="export-dialog" aria-labelledby="export-title"><div class="dialog-head"><h2 id="export-title">Your Christmas keepsake</h2><button data-close="export-dialog" aria-label="Close picture preview">✕</button></div><img id="export-image" alt="Your finished colouring picture"><p class="storage-note">Save this picture to keep it outside this browser.</p><div class="dialog-actions"><a id="download-picture" class="gold" download>Download PNG</a></div></dialog>';
@@ -151,13 +151,13 @@ function closeDialog(id){stopNarration();if(id==='paint-dialog'){if(stroke)cance
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeDialog(b.dataset.close));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',updateSnow));
 $('#paint-dialog').addEventListener('cancel',()=>{if(stroke)cancelStroke();saveDraft();endBenchPainting();});
-$('#paint-dialog').addEventListener('close',()=>{endBenchPainting();if(scene==='workshop')renderScene();});
+$('#paint-dialog').addEventListener('close',()=>{endBenchPainting();if(scene==='workshop')renderScene();if(requestedScene===scene&&$('#scene-image').src.includes('_Portrait')!==portrait)go(scene);});
 $('#places').onclick=()=>{if(!pending&&!walking)openDialog('places-dialog');};
 $('#settings').onclick=()=>{if(mount.getAttribute('aria-busy')==='true')return;if(walking)stopTravel();openDialog('settings-dialog');};
-const woodlandLink=document.createElement('a');woodlandLink.className='place-card';woodlandLink.href='../woodland-search/index.html';woodlandLink.innerHTML='<img loading="lazy" src="../woodland-search/assets/evergreen/09-the-winding-woodland-path.webp" alt=""><strong>Woodland Search</strong>';woodlandLink.onclick=()=>{stopNarration(true);music.stop();};$('.place-grid').append(woodlandLink);
+const woodlandLink=document.createElement('a');woodlandLink.className='place-card';woodlandLink.href='../woodland-search/index.html?from=whispering-woods';woodlandLink.innerHTML='<img loading="lazy" src="../woodland-search/assets/evergreen/09-the-winding-woodland-path.webp" alt=""><strong>Woodland Search</strong>';woodlandLink.onclick=()=>{stopNarration(true);music.stop();};$('.place-grid').append(woodlandLink);
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeDialog('places-dialog');go(b.dataset.go);});
 $('#activity-cards').innerHTML=['star','bow','orange'].map(t=>'<button class="activity-card" data-art="'+t+'"><span class="mini-art">'+svgArt(t,blank())+'</span><strong>'+defs[t].name+'</strong></button>').join('');
-document.querySelectorAll('[data-art]').forEach(b=>b.onclick=()=>{closeDialog('activities-dialog');openPaint(b.dataset.art);});
+document.querySelectorAll('[data-art]').forEach(b=>b.onclick=()=>{closeDialog('activities-dialog');if(treeCount()===8){go('square','All eight branches are decorated. Touch a decoration to change its colours.');return;}openPaint(b.dataset.art);});
 function action(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;$('#scene-actions').append(b);return b;}
 function position(button,xy){button.dataset.x=xy[0];button.dataset.y=xy[1];button.style.left=xy[0]+'%';button.style.top=xy[1]+'%';}
 function hotspot(label,wide,tall,fn){
@@ -173,9 +173,9 @@ function treeLights(){
  const count=treeCount();if(!count)return;
  const layer=document.createElement('div');layer.className='tree-lights';layer.setAttribute('aria-hidden','true');
  const anchors=portrait?branchesTall:branchesWide;
- // Three small, steady lights per completed decoration. No animation loop or media download.
- anchors.forEach(([x,y],i)=>{if(state.placements['tree'+i])for(let tier=0;tier<3;tier++){
-  const dot=document.createElement('span');dot.style.left=(x+[-2.3,2.5,.8][tier])+'%';dot.style.top=(y+[-2,2.4,4][tier])+'%';layer.append(dot);
+ // Five small, steady lights per completed decoration. No animation loop or media download.
+ anchors.forEach(([x,y],i)=>{if(state.placements['tree'+i])for(let tier=0;tier<5;tier++){
+  const dot=document.createElement('span');dot.style.left=(x+[-2.3,2.5,.8,-3.4,3.6][tier])+'%';dot.style.top=(y+[-2,2.4,4,1,-.5][tier])+'%';layer.append(dot);
  }});
  $('#scene-items').append(layer);
 }
@@ -220,7 +220,7 @@ function revealLantern(){
  },950);
 }
 function placeDecoration(slot){
- if(!pending)return;
+ if(!pending||state.placements[slot])return;
  const wasComplete=treeCount()===8;
  state.placementUndo={slot,previous:state.placements[slot]?clone(state.placements[slot]):null,edit:state.edits[slot]?clone(state.edits[slot]):null};
  state.placements[slot]=clone(pending);delete state.edits[slot];pending=null;save();renderScene();
@@ -262,10 +262,10 @@ function renderScene(){
  if(!pending&&scene==='square')$('#scene-message').textContent=treeCount()===8?'Your tree is glowing. Every decoration is yours to change.':treeCount()?treeCount()+' of 8 branches decorated. Shall we make another?':'Eight branches waiting for your colours.';
  if(!pending&&state.placements.lantern&&['approach','workshop'].includes(scene))$('#scene-message').textContent=scene==='approach'?'Your lantern is glowing here. Come inside to change its colours.':'Your lantern, ready for new colours whenever you like.';
  if(!pending&&scene==='home'&&state.placements.window)$('#scene-message').textContent='Your star is hanging in our window. Its colours are yours to change.';
- $('#scene-items').replaceChildren();$('#scene-actions').replaceChildren();$('#places').disabled=!!pending;$('#crossroads').disabled=!!pending;
+ $('#scene-items').replaceChildren();$('#scene-actions').replaceChildren();$('#tree-undo').replaceChildren();$('#places').disabled=!!pending;$('#crossroads').disabled=!!pending;
  if(scene==='square')treeLights();
  if(pending){
-  (portrait?branchesTall:branchesWide).forEach((xy,i)=>{const b=document.createElement('button');b.className='branch';position(b,xy);b.textContent=state.placements['tree'+i]?'↺':'+';b.setAttribute('aria-label',(state.placements['tree'+i]?'Replace decoration on':'Choose')+' branch '+(i+1));b.dataset.slot='tree'+i;b.onclick=()=>placeDecoration('tree'+i);$('#scene-items').append(b);});
+  (portrait?branchesTall:branchesWide).forEach((xy,i)=>{if(state.placements['tree'+i]){creation('tree'+i,branchesWide[i],branchesTall[i],5.5,8);const occupied=$('#scene-items [data-slot="tree'+i+'"]');occupied.disabled=true;return;}const b=document.createElement('button');b.className='branch';position(b,xy);b.textContent=state.placements['tree'+i]?'↺':'+';b.setAttribute('aria-label',(state.placements['tree'+i]?'Replace decoration on':'Choose')+' branch '+(i+1));b.dataset.slot='tree'+i;b.onclick=()=>placeDecoration('tree'+i);$('#scene-items').append(b);});
   action('Keep painting',()=>{const p=pending;pending=null;renderScene();openPaint(p.type,null,p.art);});
   action('Choose later',()=>{stopNarration();pending=null;sceneCue='village_tree';renderScene();});
  }else if(scene==='crossroads'){
@@ -282,7 +282,7 @@ function renderScene(){
   action('Our Christmas tree',()=>go('square'));action('Visit Alder',()=>go('approach'));action('Home to the burrow',()=>go('home'));
  }else if(scene==='square'){
   hotspot('Back to the village',[23,74],[20,72],()=>go('market'));
-  if(state.placementUndo)action('Undo last decoration',undoDecoration).classList.add('placement-undo');
+  if(state.placementUndo){const undoButton=document.createElement('button');undoButton.textContent='Undo last decoration';undoButton.onclick=()=>{closeDialog('activities-dialog');undoDecoration();};$('#tree-undo').replaceChildren(undoButton);}
   hotspot('Make a decoration',[67,69],[72,65],()=>openDialog('activities-dialog'));
   action('Make a tree decoration',()=>openDialog('activities-dialog'));action('Visit Alder',()=>go('approach'));action('Go home',()=>go('home'));
  }else if(scene==='approach'){
@@ -349,7 +349,7 @@ async function go(next,message,voiceCue){
   return true;
  }catch(error){
   if(token!==sceneToken)return;
-  cancelLanternReveal();requestedScene=scene;$('#scene-message').textContent='This picture could not load. Open Paths to choose a place and try again.';sceneCue='try_again';readCue('try_again');
+  cancelLanternReveal();requestedScene=scene;$('#scene-message').textContent='This picture could not load. Open Explore to choose a place and try again.';sceneCue='try_again';readCue('try_again');
  }finally{
   if(token===sceneToken){world.classList.remove('loading');$('#scene-items').inert=false;mount.setAttribute('aria-busy','false');}
  }
@@ -365,7 +365,7 @@ function openPaint(type,slot=null,value=null){
  edit={type,slot};art=clone(value||(slot?(state.edits[slot]?.art||state.placements[slot]?.art):null)||state.drafts[type]||blank());undo=[];redo=[];stroke=null;
  $('#paint-title').textContent=defs[type].name;
  $('.paint-heading p').textContent=slot==='lantern'?'Try new colours, then hang your lantern back outside.':slot==='window'?'Try new colours for your window star.':type==='lantern'?'Choose a colour, then touch your lantern.':type==='window'?'Make a wooden star for our window.':'Make something lovely for our tree.';
- $('#finish').textContent=slot?.startsWith('tree')?'Put it back on the tree':slot==='lantern'?'Hang it back outside':defs[type].finish;
+ $('#finish').textContent=type==='lantern'?'Finish my lantern':slot?.startsWith('tree')?'Put it back on the tree':slot==='lantern'?'Hang it back outside':defs[type].finish;
  syncPalette(true);renderPaint();openDialog('paint-dialog');paintActions=0;paintCue=slot?'edit_creation':pictureCues[type];introCue=slot?null:paintCue;readCue(paintCue);if(!storageOK)readCue('saving_unavailable',{once:true});
  if(type==='lantern'&&origin&&!calm&&!light){
   const target=$('#drawing').getBoundingClientRect();$('#drawing').inert=true;
@@ -377,7 +377,7 @@ function paintStatus(message){
  $('#paint-status').textContent=message||(storageOK?'Saved on this device.':'Browser saving is unavailable. Use “Save a picture” to keep your art.');
 }
 function renderPaint(){
- $('#drawing').innerHTML=svgArt(edit.type,art,{interactive:true,tight:true,material:true});$('#undo').disabled=!undo.length;$('#bench-undo').disabled=!undo.length;$('#redo').disabled=!redo.length;paintStatus();
+ $('#drawing').dataset.tool=tool;$('#drawing').innerHTML=svgArt(edit.type,art,{interactive:true,tight:true,material:true});$('#undo').disabled=!undo.length;$('#bench-undo').disabled=!undo.length;$('#redo').disabled=!redo.length;paintStatus();
 }
 function saveDraft(){if(edit){if(edit.slot)state.edits[edit.slot]={type:edit.type,art:clone(art)};else state.drafts[edit.type]=clone(art);save();}}
 function commit(previous){
@@ -396,13 +396,13 @@ moreColours.onclick=()=>{palettePage=1-palettePage;syncPalette();};
 function selectColour(c){colour=c;$('#custom-colour').value=c;document.querySelectorAll('[data-colour]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.colour===c));}
 document.querySelectorAll('[data-colour]').forEach(b=>b.onclick=()=>selectColour(b.dataset.colour));
 $('#custom-colour').oninput=e=>selectColour(e.target.value);
-document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{stopNarration();tool=b.dataset.tool;paintCue=toolsCue[tool];readCue(paintCue,{once:true});$('.brush-size').hidden=tool!=='brush';document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x===b));paintStatus(tool==='brush'?'Start on a piece, then paint. Your brush stays inside it.':tool==='erase'?'Tap a piece to clear its colour and brush marks.':'Tap a piece to fill it with your colour.');});
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{stopNarration();tool=b.dataset.tool;$('#drawing').dataset.tool=tool;paintCue=toolsCue[tool];readCue(paintCue,{once:true});$('.brush-size').hidden=tool!=='brush';document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x===b));paintStatus(tool==='brush'?'Start on a piece, then paint. Your brush stays inside it.':tool==='erase'?'Tap a piece to clear its colour and brush marks.':'Tap a piece to fill it with your colour.');});
 document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=+b.dataset.size;document.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 function fillRegion(id){
- if(tool!=='erase'&&art.fills[id]===colour)return;
+ if(tool!=='erase'&&art.fills[id]===colour&&!art.strokes.some(s=>s.region===id))return;
  if(tool==='erase'&&!art.fills[id]&&!art.strokes.some(s=>s.region===id))return;
  const prev=clone(art);
- if(tool==='erase'){delete art.fills[id];art.strokes=art.strokes.filter(s=>s.region!==id);}else art.fills[id]=colour;
+ if(tool==='erase'){delete art.fills[id];art.strokes=art.strokes.filter(s=>s.region!==id);}else{art.fills[id]=colour;art.strokes=art.strokes.filter(s=>s.region!==id);}
  commit(prev);
 }
 const benchUndo=document.createElement('button');benchUndo.id='bench-undo';benchUndo.textContent='Undo';benchUndo.onclick=()=>$('#undo').onclick();$('.paint-tools').append(benchUndo);
@@ -410,7 +410,7 @@ const paintOptions=document.createElement('button');paintOptions.id='paint-optio
 $('.paint-history').id='paint-history';$('.custom-colour').id='colour-mixer';
 paintOptions.onclick=()=>{const expanded=$('#paint-dialog').classList.toggle('expanded-tools');paintOptions.setAttribute('aria-expanded',expanded);paintOptions.textContent=expanded?'Less':'More';};$('.paint-tools').append(paintOptions);
 $('#drawing').addEventListener('keydown',e=>{
- if((e.key==='Enter'||e.key===' ')&&e.target.dataset.region){e.preventDefault();const id=e.target.dataset.region;fillRegion(id);$('#drawing [data-region="'+id+'"]').focus();}
+ if((e.key==='Enter'||e.key===' ')&&e.target.dataset.region){e.preventDefault();if(tool==='brush'){paintStatus('Drag to brush, or choose Fill to colour with your keyboard.');return;}const id=e.target.dataset.region;fillRegion(id);$('#drawing [data-region="'+id+'"]').focus();}
 });
 let brushFrame=0,brushMatrix=null;
 function point(e){const matrix=brushMatrix||$('#drawing svg').getScreenCTM().inverse();const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix);return [Math.round(Math.max(0,Math.min(800,p.x))*10)/10,Math.round(Math.max(0,Math.min(600,p.y))*10)/10];}
@@ -443,7 +443,9 @@ $('#undo').onclick=()=>{if(!undo.length)return;redo.push(clone(art));art=undo.po
 $('#redo').onclick=()=>{if(!redo.length)return;undo.push(clone(art));art=redo.pop();saveDraft();renderPaint();};
 $('#reset-picture').onclick=()=>openDialog('reset-dialog');
 $('#confirm-reset').onclick=()=>{const prev=clone(art);art=blank();commit(prev);closeDialog('reset-dialog');};
-$('#finish').onclick=()=>{
+const lanternReview=document.createElement('dialog');lanternReview.id='lantern-review';lanternReview.className='dialog';lanternReview.setAttribute('aria-labelledby','lantern-review-title');lanternReview.innerHTML='<h2 id="lantern-review-title">Look what you made!</h2><div id="lantern-review-art"></div><p>Your lantern is ready. Take a moment to enjoy your colours.</p><div class="dialog-actions"><button id="lantern-keep">Keep colouring</button><button id="lantern-hang" class="gold">Take it outside</button></div>';mount.append(lanternReview);$('#lantern-keep').onclick=()=>closeDialog('lantern-review');$('#lantern-hang').onclick=()=>{closeDialog('lantern-review');finishCreation();};
+$('#finish').onclick=()=>{if(edit.type==='lantern'){saveDraft();$('#lantern-review-art').innerHTML=svgArt('lantern',art,{tight:true,material:true});openDialog('lantern-review');return;}finishCreation();};
+function finishCreation(){
  saveDraft();const made={type:edit.type,art:clone(art)},slot=edit.slot;closeDialog('paint-dialog');if(slot)delete state.edits[slot];
  if(made.type==='window'){state.placements.window=made;save();go('home','Your very own star, hanging in our window. Tap it whenever you want to change it.','window_reward');}
  else if(made.type==='lantern'){state.placements.lantern=made;save();go('approach','Your lantern is glowing outside Alder’s door. Those are your colours lighting the snow.','lantern_reward');}
@@ -517,7 +519,7 @@ function travel(destination,custom){
  if(walking||mount.getAttribute('aria-busy')==='true')return;
  stopNarration();
  const route=custom||routes[destination];if(!route){go(destination);return;}
- const arrive=()=>{stopTravel(false);if(destination==='woods'){location.href='../woodland-search/index.html';}else go(destination);};
+ const arrive=()=>{stopTravel(false);if(destination==='woods'){location.href='../woodland-search/index.html?from=whispering-woods';}else go(destination);};
  if(calm||!walkImage.complete||!walkImage.naturalWidth){arrive();return;}
  if(scenes[destination])loadScenePicture(destination).catch(()=>{});
  const routePoints=(portrait?route.tall:route.wide).map(p=>p.slice());routePoints[0]=[walker.x,walker.y];const points=smoothRoute(routePoints);
@@ -558,7 +560,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted){stopTravel(false);go('cro
 
 // Christmas narration uses the proven Woodland voice envelopes and device mix.
 const luna=window.jltChristmasAudio,music=window.jltChristmasMusic;
-let soundOn=false,caption=null,activeCue=null,paintCue='fill_help',helpCue='fill_help',paintActions=0,introCue=null,encourageTimer=0;
+let soundOn=preferences.sound!==false,caption=null,activeCue=null,paintCue='fill_help',helpCue='fill_help',paintActions=0,introCue=null,encourageTimer=0;
 const heard=new Set();
 const restoredArt=[...Object.values(state.drafts),...Object.values(state.placements).map(p=>p.art),...Object.values(state.edits).map(p=>p.art)].some(a=>Object.keys(a.fills).length||a.strokes.length);
 let sceneCue=restoredArt?'welcome_back':'welcome';
@@ -594,7 +596,7 @@ function refreshSoundButtons(){
  document.querySelectorAll('[data-luna-sound]').forEach(b=>{b.textContent=soundOn?'Sound on':'Sound off';b.setAttribute('aria-pressed',soundOn);});
 }
 function setSound(value,speak=true){
- soundOn=!!value;luna.setEnabled(soundOn);music.setEnabled(soundOn);refreshSoundButtons();
+ soundOn=!!value;preferences.sound=soundOn;savePreferences();luna.setEnabled(soundOn);music.setEnabled(soundOn);refreshSoundButtons();
  if(!soundOn){stopNarration(true);return;}
  void music.start();if(speak&&!walking&&mount.getAttribute('aria-busy')!=='true')readCue(currentCue());
 }
@@ -624,7 +626,13 @@ paintHelp.addEventListener('close',updateSnow);
 $('#luna-help').onclick=()=>{helpCue=toolsCue[tool];openDialog('luna-help-dialog');};
 document.querySelectorAll('[data-help-cue]').forEach(b=>b.onclick=()=>{stopNarration();helpCue=b.dataset.helpCue;showCaption(helpCue);if(!soundOn)setSound(true,false);readCue(helpCue);});
 document.querySelectorAll('[data-luna-sound]').forEach(b=>b.onclick=()=>setSound(!soundOn));
-document.querySelectorAll('[data-luna-listen]').forEach(b=>b.onclick=()=>{if(walking||mount.getAttribute('aria-busy')==='true')return;if(!soundOn)setSound(true,false);readCue(currentCue());});
+document.querySelectorAll('[data-luna-listen]').forEach(b=>b.onclick=()=>{if(walking||mount.getAttribute('aria-busy')==='true')return;if(!soundOn)setSound(true,false);else void music.start();readCue(currentCue());});
+// Browsers allow sound after a player gesture; remembered mute always wins.
+luna.setEnabled(soundOn);music.setEnabled(soundOn);refreshSoundButtons();
+let audioStarted=false;
+function startVisitAudio(e){if(audioStarted||!soundOn||e.target.closest('[data-luna-sound],[data-luna-listen]'))return;audioStarted=true;void music.start();readCue(currentCue());}
+document.addEventListener('pointerdown',startVisitAudio,{capture:true});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')startVisitAudio(e);},{capture:true});
 function onSceneNarration(next,cue,changed){
  if(cue){sceneCue=cue;readCue(cue);}
  else if(changed){const revisit=(state.placements.lantern&&['approach','workshop'].includes(next))||(next==='home'&&state.placements.window);sceneCue=revisit?'edit_creation':sceneCues[next];readCue(sceneCue,{once:next!=='crossroads'});}
@@ -673,7 +681,7 @@ let resizeFrame=0;
 window.addEventListener('resize',()=>{
  if(brushMatrix)brushMatrix=null;
  if(resizeFrame)return;
- resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;const p=innerWidth/innerHeight<1.12;if(p!==portrait){portrait=p;go(requestedScene);}else fitScene();syncPalette(true);resizeSnow();updateSnow();});
+ resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;const p=innerWidth/innerHeight<1.12;if(p!==portrait){portrait=p;if($('#paint-dialog').open){fitScene();}else go(requestedScene);}else fitScene();syncPalette(true);resizeSnow();updateSnow();});
 });
 resizeSnow();go('crossroads');
 })();

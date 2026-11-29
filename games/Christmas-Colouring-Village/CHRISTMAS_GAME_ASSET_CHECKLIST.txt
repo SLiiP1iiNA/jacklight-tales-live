@@ -1,3 +1,25 @@
+DECEMBER 1 RELEASE REVIEW — 29 November 2026
+HOLD PUBLICATION. Jack explicitly instructed no Christmas publishing before 1 December. No automatic deployment is scheduled.
+
+Launch scope: woodland crossroads, burrow window star, Alder lantern, eight tree decorations (star/bow/orange), and Woodland Search with a return path. Extra locations, characters and treetop cutscene remain outside this release.
+
+- Corrected phone rotation while colouring so it does not reload the scene beneath the editor; orientation artwork updates when leaving the editor.
+- Keyboard Brush activation no longer fills a region accidentally. Invalid saved stroke entries are ignored. Added a website return link in Settings and corrected the load-failure instruction to say Explore.
+- Regression checks: same-colour fill replaces brushwork, other regions stay intact, undo snapshot restores strokes, erase works, malformed stroke entries do not break loading. All fourteen scenery/character WebP dependencies exist. Woodland Search check passes (ten scenes, ten friends, 56 references).
+- Browser checks: 320 x 568 colouring/rotation with no horizontal overflow, retained star after reload, 1600 x 1200 PNG export, phone lantern review with both choices accessible, eight tree decorations/40 lights and ten nonoverlapping on-screen buttons at 568 x 320. Mute and Light mode persist after reload; muted audio elements remain paused. No browser console errors observed. All 28 active production Luna URLs return audio successfully with website CORS.
+- Still required: physical older-phone touch/performance/speaker/download review and Jack visual approval. Existing limited Barnaby walk artwork remains a visual limitation, not a newly completed walk cycle.
+- December 1 release steps: update public games feature/card to lead with Christmas while retaining Woodland Search; enable gateway return on production origin; remove private preview labels; remove game exclusion from _config.yml only in the approved isolated release; deploy then verify public entry, audio, save/reload and return paths. Current public exclusion and navigation remain unchanged. Preserve the already-live Series 3 audio catalogue when constructing that release.
+
+PLAYTEST CORRECTIONS — 29 November 2026
+Local only; nothing deployed.
+
+- Fill replaces brush marks in the selected piece, including when the underlying fill already matches. Undo restores brushwork. Fill, Brush and Clear have distinct cursors.
+- Finish my lantern opens a preview with Keep colouring and Take it outside. The player chooses when to leave.
+- Adding tree decorations only offers empty branches. Existing decorations remain visible and protected; tap them outside placement mode to edit. Undo last decoration moved into the decoration menu. Eight spaces retained; five steady lights per decoration give forty at completion.
+- Sound enabled by default after a player gesture, with remembered mute. Audio levels and recordings unchanged.
+- Local gateway links include a return route from Woodland Search on its welcome, play and completion screens. Guarded to loopback hosts and gateway-origin visits; public links and normal Woodland behaviour unchanged.
+- Browser checked fill/brush/undo, lantern preview/return, seven occupied branches protected and eighth placement completed, Woodland entry and return, and Luna playback. Syntax/diff checks passed. Physical phone, speaker balance and final visual approval still required.
+
 CRAFT MATERIALS AND LANTERN ARRIVAL — 24 November 2026
 Local review only. Nothing published or deployed.
 
