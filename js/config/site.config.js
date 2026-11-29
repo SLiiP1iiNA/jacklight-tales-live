@@ -47,11 +47,11 @@ export const siteConfig = {
   },
 
   youtube: {
-    channelUrl: "https://www.youtube.com/@JackLightTalesTV",
-    verticalPlaylistUrl: "https://www.youtube.com/playlist?list=PLLLqtNZiTQjo",
+    channelUrl: "https://www.youtube.com/@JackLightTales",
+    verticalPlaylistUrl: "https://www.youtube.com/@JackLightTales/shorts",
     landscape: {
-      playlistId: "PLJQCais5TxzQ",
-      videoId: "QVXn6WzFrL4",
+      playlistId: "PLQ7jpI7A4BlU",
+      videoId: "",
     },
   },
 
