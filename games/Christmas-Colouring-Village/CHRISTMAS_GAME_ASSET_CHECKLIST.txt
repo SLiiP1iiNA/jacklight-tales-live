@@ -1,3 +1,13 @@
+CRAFT MATERIALS AND LANTERN ARRIVAL — 24 November 2026
+Local review only. Nothing published or deployed.
+
+- Finished lanterns now have restrained glass reflections, wood edge details, brass highlights and a contact shadow on Alder's bench. Other finished crafts receive subtle edge relief. Detail is clipped to the existing shapes; saved colours, brush marks, original artwork and plain PNG keepsakes are unchanged.
+- Hanging a lantern gives it a short settling movement before its light fades in. Newly placed tree decorations and window stars also settle briefly. Gentle and Light modes skip these movements and show the lantern's light immediately. Removed the continuous lantern halo animation.
+- Shortened walking journeys to a planned 1.6–3.2 seconds (up to 2.6 seconds in Light mode). Dropped frames no longer stretch the journey as severely. Hidden tabs still pause movement. This uses the existing character frames; it does not replace Barnaby's limited walk cycle.
+- Verified the normal lantern sequence starts unlit and reaches its lit state, returning lantern edits, immediate Light/Gentle rewards, and walking arrival at the village. At 320 x 568 and 568 x 320 the colouring finish button remains visible and there is no horizontal page overflow. No browser console warnings or errors observed during this pass.
+- Renderer checks passed for all five craft types: valid SVG references, unique IDs, unchanged input artwork, matching interactive regions and plain exports without material overlays. JavaScript syntax and diff checks passed.
+- No new media downloads, libraries or project folders. Woodland Search, public-site files, original artwork, recordings and audio levels are unchanged. Before release, Jack's visual/play approval and physical older-phone touch, performance, download and speaker checks remain necessary.
+
 BASE EXPERIENCE REVIEW FIXES — 24 November 2026
 Local review only. The following completes the requested star/tree/lantern/caption correction pass; it is not public release approval.
 

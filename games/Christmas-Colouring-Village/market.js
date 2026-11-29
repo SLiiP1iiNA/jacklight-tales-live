@@ -115,6 +115,21 @@ mount.innerHTML='<div id="scene-stage"><div id="scene-camera"><div id="scene-wor
  '<dialog class="dialog" id="export-dialog" aria-labelledby="export-title"><div class="dialog-head"><h2 id="export-title">Your Christmas keepsake</h2><button data-close="export-dialog" aria-label="Close picture preview">✕</button></div><img id="export-image" alt="Your finished colouring picture"><p class="storage-note">Save this picture to keep it outside this browser.</p><div class="dialog-actions"><a id="download-picture" class="gold" download>Download PNG</a></div></dialog>';
 document.body.classList.toggle('calm',calm);document.body.classList.toggle('light-mode',light);
 function shape(r,attrs=''){return '<'+r.tag+' '+r.attrs+' '+attrs+'/>';}
+function craftDetail(type,r,id,lit){
+ const clipped=content=>'<g clip-path="url(#'+id+'-'+r.id+')" pointer-events="none">'+content+'</g>';
+ if(type==='lantern'){
+  if(['front','side'].includes(r.id))return clipped('<path d="M282 260L306 260L281 473L270 473ZM466 260L479 263L466 468Z" fill="#fff9e9" opacity=".22"/><path d="M316 259L325 259L299 474L291 474Z" fill="#ffffff" opacity=".1"/>'+(lit?'<ellipse class="glass-core" cx="353" cy="434" rx="29" ry="54" fill="url(#'+id+'-light)"/>':''));
+  const details={
+   frame:'<path d="M250 499V240Q250 221 270 221H535M448 242V494" fill="none" stroke="#fff2c9" stroke-width="5" opacity=".34"/><path d="M551 238V506H253M438 240V499" fill="none" stroke="#23150a" stroke-width="6" opacity=".28"/><g fill="#4b301a" opacity=".65"><circle cx="252" cy="235" r="4"/><circle cx="548" cy="235" r="4"/><circle cx="252" cy="506" r="4"/><circle cx="548" cy="506" r="4"/></g>',
+   cap:'<path d="M271 178Q400 125 529 178M255 196H545" fill="none" stroke="#fff2c7" stroke-width="4" opacity=".42"/><path d="M260 202H540" stroke="#34220c" stroke-width="5" opacity=".4"/>',
+   foot:'<path d="M241 520H559" stroke="#fff0cd" stroke-width="5" opacity=".4"/><path d="M229 542H572" stroke="#25190b" stroke-width="5" opacity=".38"/>',
+   handle:'<path d="M304 157V114C304 27 496 27 496 114V157" fill="none" stroke="#fff5d3" stroke-width="4" opacity=".45"/>'
+  };
+  return clipped(details[r.id]||'');
+ }
+ // Relief follows the original outline; it never adds a new paint region.
+ return clipped(shape(r,'fill="none" stroke="#fff7df" stroke-width="5" opacity=".24" transform="translate(0 2)"')+shape(r,'fill="none" stroke="#332210" stroke-width="7" opacity=".18" transform="translate(0 -3)"'));
+}
 // One set of regions and brush marks serves the editor, bench and placed lantern.
 // Material overlays change presentation only; saved colour values remain untouched.
 function svgArt(type,value,{interactive=false,tight=false,material=false,lit=false}={}){
@@ -126,7 +141,7 @@ function svgArt(type,value,{interactive=false,tight=false,material=false,lit=fal
   const ink=value.strokes.filter(s=>s.region===r.id).map(s=>'<path d="'+strokePath(s.points)+'" stroke="'+s.colour+'" stroke-width="'+s.size+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>').join('');
   const craftSurface=crafted?shape(r,'fill="url(#'+id+'-craft)" pointer-events="none"')+shape(r,'fill="url(#'+id+'-texture)" pointer-events="none"'):'';
   const surface=shaded?shape(r,'fill="url(#'+id+(glass?'-glass':'-edge')+')" pointer-events="none"')+(grain?shape(r,'fill="url(#'+id+'-grain)" pointer-events="none"'):'')+(glass&&lit?shape(r,'class="glass-light" fill="url(#'+id+'-light)" pointer-events="none"'):''):'';
-  return '<g>'+shape(r,'fill="'+(value.fills[r.id]||'#ffffff')+'"')+'<g clip-path="url(#'+id+'-'+r.id+')" pointer-events="none">'+ink+'</g>'+surface+craftSurface+shape(r,'fill="none" stroke="'+(material?'#493824':'#282523')+'" stroke-width="'+(material?'3':'6')+'" stroke-linejoin="round" pointer-events="none"')+(interactive?shape(r,'fill="transparent" data-region="'+r.id+'" role="button" tabindex="0" aria-label="'+r.label+'"'):'')+'</g>';
+  return '<g>'+shape(r,'fill="'+(value.fills[r.id]||'#ffffff')+'"')+'<g clip-path="url(#'+id+'-'+r.id+')" pointer-events="none">'+ink+'</g>'+surface+craftSurface+(material&&!interactive?craftDetail(type,r,id,lit):'')+shape(r,'fill="none" stroke="'+(material?'#493824':'#282523')+'" stroke-width="'+(material?'3':'6')+'" stroke-linejoin="round" pointer-events="none"')+(interactive?shape(r,'fill="transparent" data-region="'+r.id+'" role="button" tabindex="0" aria-label="'+r.label+'"'):'')+'</g>';
  }).join('');
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(tight?defs[type].view:'0 0 800 600')+'" '+(interactive?'aria-label="Colour '+defs[type].name+'"':'aria-hidden="true"')+'><defs>'+materials+craftMaterials+defs[type].regions.map(r=>'<clipPath id="'+id+'-'+r.id+'">'+shape(r)+'</clipPath>').join('')+'</defs>'+shapeMarkup+'</svg>';
 }
@@ -173,7 +188,7 @@ function benchLantern(){
  const returning=!!state.placements.lantern,label=returning?'Change your lantern':'Colour a lantern';
  const b=document.createElement('button');b.id='bench-lantern';b.className='creation bench-lantern';b.setAttribute('aria-label',label);
  position(b,portrait?[41,55]:[43,64]);b.style.width=(portrait?26:14)+'%';
- b.innerHTML=svgArt('lantern',stored,{tight:true,material:true})+'<span class="bench-invitation">'+label+'</span>';
+ b.innerHTML='<span class="bench-contact" aria-hidden="true"></span>'+svgArt('lantern',stored,{tight:true,material:true})+'<span class="bench-invitation">'+label+'</span>';
  b.onclick=()=>openPaint('lantern',state.placements.lantern?'lantern':null);$('#scene-items').append(b);
 }
 function placedLantern(){
@@ -184,18 +199,25 @@ function placedLantern(){
  b.innerHTML='<span class="lantern-halo" aria-hidden="true"></span>'+svgArt('lantern',placed.art,{tight:true,material:true,lit:true});
  b.onclick=async()=>{if(await go('workshop'))openPaint('lantern','lantern');};$('#scene-items').append(b);
 }
-let revealTimer=0,revealSerial=0;
-function cancelLanternReveal(){clearTimeout(revealTimer);revealSerial++;mount.classList.remove('lantern-reveal','lantern-ignited');}
+let revealTimer=0,revealSerial=0,craftArrival=null;
+function settleCraft(selector,duration=850){
+ craftArrival?.cancel();craftArrival=null;
+ const drawing=$(selector)?.querySelector('svg');if(!drawing||calm||light||document.hidden)return;
+ const resting=getComputedStyle(drawing).transform;
+ craftArrival=drawing.animate([{transform:'translateY(-12px) rotate(-7deg)',opacity:.4},{transform:'translateY(0) rotate(3deg)',opacity:1,offset:.65},{transform:resting,opacity:1}],{duration,easing:'cubic-bezier(.2,.65,.3,1)'});
+}
+function cancelLanternReveal(){clearTimeout(revealTimer);revealSerial++;craftArrival?.cancel();craftArrival=null;mount.classList.remove('lantern-reveal','lantern-ignited');}
 function revealLantern(){
  const serial=++revealSerial;sceneCue='lantern_reward';
- if(calm){readCue('lantern_reward');return;}
+ if(calm||light){mount.classList.remove('lantern-reveal');readCue('lantern_reward');return;}
  mount.classList.add('lantern-reveal');
+ settleCraft('#placed-lantern',1000);
  $('#scene-message').textContent='A little light, made by you.';
  revealTimer=setTimeout(()=>{
   if(serial!==revealSerial||scene!=='approach')return;
   mount.classList.add('lantern-ignited');
   if(!document.hidden&&!topDialog())readCue('lantern_reward');
- },650);
+ },950);
 }
 function placeDecoration(slot){
  if(!pending)return;
@@ -206,6 +228,7 @@ function placeDecoration(slot){
  if(complete&&!wasComplete)mount.classList.add('tree-celebrating');
  $('#scene-message').textContent=complete?'Every branch made by you. Your Christmas tree is glowing!':'A little more Christmas magic. '+treeCount()+' of 8 branches decorated.';
  fitTrailSigns();fitTreeItems();
+ settleCraft('[data-slot="'+slot+'"]');
  onSceneNarration('square','tree_reward',false);
 }
 function undoDecoration(){
@@ -309,7 +332,7 @@ function loadScenePicture(next){
  return ready;
 }
 async function go(next,message,voiceCue){
- cancelLanternReveal();if(voiceCue==='lantern_reward'&&!calm)mount.classList.add('lantern-reveal');stopNarration();stopTravel(false);requestedScene=next;const token=++sceneToken,world=$('#scene-world');
+ cancelLanternReveal();if(voiceCue==='lantern_reward'&&!calm&&!light)mount.classList.add('lantern-reveal');stopNarration();stopTravel(false);requestedScene=next;const token=++sceneToken,world=$('#scene-world');
  world.classList.add('loading');$('#scene-items').inert=true;mount.setAttribute('aria-busy','true');
  $('#scene-message').textContent='Following the woodland path…';
  try{
@@ -321,6 +344,7 @@ async function go(next,message,voiceCue){
   if(changed&&!calm&&!light)$('#scene-camera').animate([{opacity:0,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.22,.61,.36,1)'});
   if(message){$('#scene-message').textContent=message;fitTrailSigns();fitTreeItems();}
   if(voiceCue==='lantern_reward')revealLantern();else onSceneNarration(next,voiceCue,changed);
+  if(voiceCue==='window_reward')settleCraft('[data-slot="window"]');
   if(changed){$('#place-title').tabIndex=-1;$('#place-title').focus({preventScroll:true});}
   return true;
  }catch(error){
@@ -498,7 +522,7 @@ function travel(destination,custom){
  if(scenes[destination])loadScenePicture(destination).catch(()=>{});
  const routePoints=(portrait?route.tall:route.wide).map(p=>p.slice());routePoints[0]=[walker.x,walker.y];const points=smoothRoute(routePoints);
  const world=$('#scene-world'), lengths=points.slice(1).map((p,i)=>Math.hypot((p[0]-points[i][0])*world.clientWidth/100,(p[1]-points[i][1])*world.clientHeight/100));
- const total=lengths.reduce((a,b)=>a+b,0), duration=Math.max(2100,Math.min(5200,total*9));
+ const total=lengths.reduce((a,b)=>a+b,0), duration=Math.max(1600,Math.min(light?2600:3200,total*6.5));
  walking=true;$('#scene-items').inert=true;$('#places').disabled=true;const token=++walkToken;mount.classList.add('travelling');updateSnow();$('#stop-walk').hidden=false;
  $('#scene-message').textContent=destination==='woods'?'Into the woods, together…':destination==='home'?'Home is just a few pawsteps away…':'Let’s follow the lanterns…';
  explorer.setAttribute('aria-label','Barnaby walking '+(route.row===0?'left':route.row===2?'right':'forward'));
@@ -506,7 +530,8 @@ function travel(destination,custom){
  const step=time=>{
   if(token!==walkToken)return;
   if(document.hidden){last=0;walkFrame=requestAnimationFrame(step);return;}
-  if(last)elapsed+=Math.min(time-last,45);last=time;
+  // Frame drops must not turn a short stroll into a long wait on an older phone.
+  if(last)elapsed+=Math.min(time-last,250);last=time;
   const t=Math.min(elapsed/duration,1), progress=t*t*(3-2*t);let distance=progress*total, segment=0;
   while(segment<lengths.length-1&&distance>lengths[segment]){distance-=lengths[segment];segment++;}
   const part=lengths[segment]?distance/lengths[segment]:1;

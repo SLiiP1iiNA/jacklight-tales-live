@@ -111,6 +111,8 @@ button{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-weight:600}
 /* Shared craft controls keep the existing scenery visible during colouring. */
 #scene-world .bench-lantern{border-radius:0;filter:drop-shadow(0 13px 7px #1d100966)}
 .bench-lantern svg{filter:none}
+.bench-contact{position:absolute;left:9%;right:6%;height:7%;bottom:1%;border-radius:50%;background:radial-gradient(ellipse,#241205a6,transparent 70%);transform:scaleX(1.35);pointer-events:none}
+.bench-lantern>svg{position:relative;z-index:1}
 .bench-invitation{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);font-size:14px;white-space:nowrap;background:#173b32ed;padding:9px 16px;border-radius:24px;border:1px solid #efd7a36b;color:#fff4db;box-shadow:0 4px 15px #0003}
 .bench-lantern:hover svg{filter:drop-shadow(0 0 9px #ffe4a866)}
 #scene-world .world-lantern{transform-origin:50% 5%;isolation:isolate;filter:drop-shadow(2px 5px 3px #301b1759)}
@@ -118,9 +120,9 @@ button{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-weight:600}
 .lantern-halo{position:absolute;inset:5% -100% -30%;border-radius:50%;background:radial-gradient(ellipse,#ffe0a23d 4%,#ffc26f18 37%,transparent 68%);pointer-events:none;z-index:-1;opacity:1;transition:opacity 1.8s ease}
 .lantern-pool{position:absolute;width:30%;height:12%;transform:translate(-50%,-50%) rotate(-12deg);background:radial-gradient(ellipse,#ffcf8ba6,#ffc57d4d 38%,transparent 72%);pointer-events:none;opacity:.85;transition:opacity 2s ease}
 .glass-light{opacity:.8;transition:opacity 1.5s ease}
-.lantern-reveal:not(.lantern-ignited) .lantern-halo,.lantern-reveal:not(.lantern-ignited) .lantern-pool,.lantern-reveal:not(.lantern-ignited) .glass-light{opacity:0}
-.lantern-ignited .lantern-halo{animation:lamp-breath 5s 2s ease-in-out infinite alternate}
-@keyframes lamp-breath{from{opacity:.7}to{opacity:1}}
+.glass-core{opacity:.65;transition:opacity 1.2s ease}
+.lantern-reveal:not(.lantern-ignited) .lantern-halo,.lantern-reveal:not(.lantern-ignited) .lantern-pool,.lantern-reveal:not(.lantern-ignited) .glass-light,.lantern-reveal:not(.lantern-ignited) .glass-core{opacity:0}
+.lantern-ignited .lantern-halo{animation:none}
 #bench-undo,#paint-options{display:none}
 .at-bench #scene-camera{transform:scale(1.14);transform-origin:43% 72%}
 .at-craft #scene-items,.at-craft>.scene-header,.at-craft>.scene-footer{visibility:hidden}
@@ -297,7 +299,7 @@ button{font-family:"Trebuchet MS","Segoe UI",sans-serif;font-weight:600}
 .light-mode #scene-camera{transform:none!important;transition:none!important}
 .light-mode .drawing-wrap{filter:drop-shadow(2px 4px 3px #27130555)}
 .light-mode .creation svg,.light-mode #barnaby-explorer canvas{filter:none}
-.light-mode .lantern-halo,.light-mode .lantern-pool,.light-mode .glass-light{transition:none}
+.light-mode .lantern-halo,.light-mode .lantern-pool,.light-mode .glass-light,.light-mode .glass-core{transition:none}
 @media(max-width:700px) and (min-height:521px){
  .craft-mode .paintbox{max-height:42vh;max-height:42dvh}
  .craft-mode .paint-footer p{max-width:108px;font-size:12px}
