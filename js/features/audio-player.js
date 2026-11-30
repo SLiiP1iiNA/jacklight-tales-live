@@ -280,7 +280,7 @@ function wireMediaSession(state) {
     try { navigator.mediaSession.metadata = null; } catch { /* Unsupported metadata. */ }
   };
 }
-async function buildLibrary(experience, contentPath, signal, registerPlayer) {
+async function buildLibrary(experience, contentPath, signal, registerPlayer, requestedSeries) {
   const catalog = await loadCatalog(contentPath, signal);
   if (signal.aborted || !experience.isConnected) return;
   const released = Array.isArray(catalog.series) ? catalog.series.filter(seriesIsReleased) : [];
@@ -292,7 +292,7 @@ async function buildLibrary(experience, contentPath, signal, registerPlayer) {
   experience.querySelector(".listen-future").hidden = !future.length;
   const q = selector => experience.querySelector(selector);
   const saved = readStorage(PLACE_KEY);
-  const initialSeries = released.find(series => series.id === saved?.seriesId) || released[0];
+  const initialSeries = released.find(series => series.id === requestedSeries) || released.find(series => series.id === saved?.seriesId) || released[0];
   const state = { experience, signal, audio: q("[data-audio-element]"), episodeList: q("[data-audio-episode-list]"), count: q("[data-audio-count]"), status: q("[data-audio-status]"), title: q("[data-audio-title]"), subtitle: q("[data-audio-subtitle]"), seriesLabel: q("[data-audio-series-label]"), shelfTitle: q("[data-audio-shelf-title]"), previous: q("[data-audio-previous]"), next: q("[data-audio-next]"), toggle: q("[data-audio-toggle]"), playAll: q("[data-audio-play-all]"), continueButton: q("[data-audio-continue]"), progress: q("[data-audio-progress]"), currentTime: q("[data-audio-current-time]"), duration: q("[data-audio-duration]"), ambience: q("[data-audio-ambience]"), series: initialSeries, tracks: [], activeIndex: -1, checkToken: 0, playToken: 0, queueMode: false, completed: false, disposed: false, switching: false, pendingSeek: null, lastSaved: null };
   registerPlayer(() => {
     savePlace(state, true);
@@ -397,7 +397,7 @@ export function initAudioPlayer(contentPath) {
       await buildLibrary(library, contentPath, controller.signal, dispose => {
         if (version === generation && !controller.signal.aborted) player.dispose = dispose;
         else dispose();
-      });
+      }, event.detail.trigger?.dataset.audioSeriesTarget);
     } catch (error) {
       if (version !== generation || controller.signal.aborted || !library.isConnected) return;
       console.error("Audiobook library could not be loaded", error);

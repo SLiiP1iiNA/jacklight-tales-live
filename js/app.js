@@ -1,4 +1,5 @@
-import { siteConfig } from "./config/site.config.js?v=20261112-private-christmas";
+import { initBooks } from "./features/books.js";
+import { siteConfig } from "./config/site.config.js?v=20261129-new-channel";
 import { applySiteConfig } from "./core/apply-config.js";
 import { initPanelRouter } from "./core/panel-router.js?v=20261008-prelaunch1";
 import { initAudioPlayer } from "./features/audio-player.js?v=20261010-audit1";
@@ -14,6 +15,7 @@ import { initImageProtection } from "./features/image-protection.js";
 function startJackLightTales() {
   applySiteConfig(siteConfig);
   initPanelRouter(siteConfig.partials);
+  initBooks();
   initAudioPlayer(siteConfig.content.audioLibrary);
   initContentPanels(siteConfig.content);
   initSocialLinks(siteConfig.content.socialLinks, siteConfig.contactEmail);

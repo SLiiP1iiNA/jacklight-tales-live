@@ -103,7 +103,7 @@ export function initPanelRouter(partialPaths) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (layer.hidden) {
+    if (layer.hidden || event.target.closest("dialog[open]")) {
       return;
     }
 
