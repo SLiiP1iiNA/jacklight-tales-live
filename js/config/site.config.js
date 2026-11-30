@@ -31,10 +31,7 @@ export const siteConfig = {
   },
 
   partials: {
-<<<<<<< HEAD
     books: "partials/books.html",
-=======
->>>>>>> 6b6adee31f7e3ff135215d0713f1fe6072ec0898
     watch: "partials/watch.html?v=20261129-new-channel",
     listen: "partials/listen.html",
     explore: "partials/explore.html",

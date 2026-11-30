@@ -1,11 +1,8 @@
-<<<<<<< HEAD
 import { initBooks } from "./features/books.js";
-=======
->>>>>>> 6b6adee31f7e3ff135215d0713f1fe6072ec0898
 import { siteConfig } from "./config/site.config.js?v=20261130-books";
 import { applySiteConfig } from "./core/apply-config.js";
 import { initPanelRouter } from "./core/panel-router.js?v=20261130-books";
-import { initAudioPlayer } from "./features/audio-player.js?v=20261010-audit1";
+import { initAudioPlayer } from "./features/audio-player.js?v=20261130-books";
 import { initContentPanels } from "./features/content-panels.js?v=20261027-local-speed1";
 import { initEntrance } from "./features/entrance.js?v=20261027-local-speed1";
 import { initSocialLinks } from "./features/social-links.js?v=20261005-regression1";
