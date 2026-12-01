@@ -33,6 +33,7 @@
     <link rel="apple-touch-icon" href="assets/branding/jlt-favicon.png">
     <link rel="stylesheet" href="css/site.bundle.a517043617.css">
     <link rel="stylesheet" href="css/features/books.css">
+    <link rel="stylesheet" href="css/features/games-gateway.css">
     <title>JackLight Tales — The Whispering Woods</title>
   </head>
 
@@ -91,7 +92,7 @@
           <button type="button" data-panel="listen"><span aria-hidden="true">♫</span> Listen</button>
           <button type="button" data-panel="explore" data-panel-section="characters"><span aria-hidden="true">✦</span> Friends</button>
           <button type="button" data-panel="explore" data-panel-section="artwork"><span aria-hidden="true">✎</span> Artwork</button>
-          <button class="site-nav__play" type="button" data-panel="games"><span aria-hidden="true">◈</span> Games</button>
+          <button class="site-nav__play" type="button" data-game-launch data-game-url="games/Christmas-Colouring-Village/"><span aria-hidden="true">◈</span> Games</button>
           <button type="button" data-panel="grownups">Grown-ups</button>
         </nav>
 
@@ -153,7 +154,7 @@
           <span class="map-stop__sign"><strong>Wander through artwork</strong><small id="map-artwork-copy">A peek inside the art burrow</small><b aria-hidden="true">Open path ↗</b></span>
         </button>
 
-        <button class="map-stop map-stop--games" type="button" data-panel="games" aria-describedby="map-games-copy">
+        <button class="map-stop map-stop--games" type="button" data-game-launch data-game-url="games/Christmas-Colouring-Village/" aria-describedby="map-games-copy">
           <span class="map-stop__marker" aria-hidden="true">◈</span>
           <span class="map-stop__sign"><strong>Wander the game paths</strong><small id="map-games-copy">Search, discover and play</small><b aria-hidden="true">Open path ↗</b></span>
         </button>
@@ -166,20 +167,17 @@
         <p>JackLight Tales is a home for gentle story worlds. Barnaby and the Whispering Woods is the first path through the gate — with more room to grow when the next world is ready.</p>
       </section>
 
-      <section class="games-path" aria-labelledby="games-path-title">
+      <section class="games-path games-path--christmas" aria-labelledby="games-path-title">
         <div class="games-path__media" aria-hidden="true">
-          <img class="games-path__scene" data-deferred-src="games/woodland-search/assets/evergreen/09-the-winding-woodland-path.webp" alt="" loading="lazy" decoding="async">
-          <img class="games-path__friend" data-deferred-src="assets/images/optimized/barnaby-480.baf19e3f1f.webp" data-deferred-srcset="assets/images/optimized/barnaby-480.baf19e3f1f.webp 480w, assets/images/optimized/barnaby-960.16ef017fcb.webp 960w" sizes="(max-width: 928px) 80vw, 45vw" alt="" loading="lazy" decoding="async">
-          <div class="games-path__glow"></div>
+          <img class="games-path__scene" src="games/Christmas-Colouring-Village/assets/placeholders/Christmas_Village_Background.webp" width="1600" height="972" alt="" loading="lazy" decoding="async">
         </div>
         <div class="games-path__copy">
-          <p class="eyebrow">Play in the Whispering Woods</p>
-          <h2 id="games-path-title">A little woodland adventure is waiting.</h2>
-          <p>Find Barnaby and his friends in ten cosy woodland places, with glowing Heart Seeds, hidden treasures and gentle hints along the way.</p>
-          <div class="games-path__actions">
-            <button class="story-button story-button--sun" type="button" data-panel="games">Open the games path <span aria-hidden="true">◈</span></button>
-            <a class="text-path" href="games/woodland-search/index.html" data-game-launch>Play Woodland Search <span aria-hidden="true">→</span></a>
-          </div>
+          <p class="eyebrow">Christmas in the Whispering Woods</p>
+          <h2 id="games-path-title">A Christmas made by you.</h2>
+          <p>Step into Barnaby’s snowy world. Make a star for his burrow, colour a lantern with Alder and add your own decorations to the village tree.</p>
+          <p>Feel like exploring further? Follow the woodland path to play Woodland Search.</p>
+          <div class="games-path__actions"><a class="story-button story-button--sun" href="games/Christmas-Colouring-Village/" data-game-launch>Enter Barnaby’s world <span aria-hidden="true">→</span></a></div>
+          <p class="games-world-note">Colour, decorate &amp; explore · No timer. No rush.</p>
         </div>
       </section>
 
@@ -250,7 +248,7 @@
     <audio id="woodland-audio" preload="none"><source src="" type="audio/mpeg"></audio>
 
     <noscript><div class="noscript-message">JackLight Tales needs JavaScript enabled to open the woodland paths. Please enable it and reload the page.</div></noscript>
-    <script type="module" src="js/app.js?v=20261130-books"></script>
+    <script type="module" src="js/app.js?v=20261201-christmas"></script>
     <!-- Cloudflare Web Analytics: manual installation for this GitHub Pages site. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b491039d1f03468b849f7aa762dd905a"}'></script>
 </body>

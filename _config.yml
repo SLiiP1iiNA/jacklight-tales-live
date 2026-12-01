@@ -1,4 +1,7 @@
-# Private development: exclude the complete unreleased game from GitHub Pages.
-# Release only at the beginning of Series 4, after completion and Jack approval.
+# Christmas world released with Jack's approval on 1 December 2026.
+# Keep production notes and source references out of the public site.
 exclude:
-  - games/Christmas-Colouring-Village
+  - games/Christmas-Colouring-Village/CHRISTMAS_GAME_ASSET_CHECKLIST.txt
+  - games/Christmas-Colouring-Village/CHRISTMAS_IMAGE_MASTER_PROMPTS.txt
+  - games/Christmas-Colouring-Village/CHRISTMAS_LUNA_RECORDING_SCRIPT.txt
+  - games/Christmas-Colouring-Village/assets/reference

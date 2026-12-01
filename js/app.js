@@ -1,5 +1,5 @@
 import { initBooks } from "./features/books.js";
-import { siteConfig } from "./config/site.config.js?v=20261130-books";
+import { siteConfig } from "./config/site.config.js?v=20261201-christmas";
 import { applySiteConfig } from "./core/apply-config.js";
 import { initPanelRouter } from "./core/panel-router.js?v=20261130-books";
 import { initAudioPlayer } from "./features/audio-player.js?v=20261130-books";
@@ -9,7 +9,7 @@ import { initSocialLinks } from "./features/social-links.js?v=20261005-regressio
 import { initSoundControl } from "./features/sound-control.js?v=20261011-full-scour-final1";
 import { initYouTube } from "./features/youtube.js?v=20260927-cinema-playlist1";
 import { initWoodlandMap } from "./features/woodland-map.js";
-import { initGameTransition } from "./features/game-transition.js?v=20261027-local-speed1";
+import { initGameTransition } from "./features/game-transition.js?v=20261201-christmas";
 import { initImageProtection } from "./features/image-protection.js";
 
 function startJackLightTales() {

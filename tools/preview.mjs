@@ -108,11 +108,11 @@ http.createServer(async (req,res) => {
       body = Buffer.from(body.toString().replaceAll(mediaOrigin, '/preview-media'));
     }
     if (path.extname(file) === '.html') {
-      if (file === path.join(root, 'index.html')) {
+      if (file === path.join(root, 'index.html') && !body.includes('games-path--christmas')) {
         body = Buffer.from(body.toString()
           .replace('</head>', adventureStyles + '\n</head>')
           .replace(/<section class="games-path"[\s\S]*?<\/section>/, adventureShowcase('games-path-title')));
-      } else if (file === path.join(root, 'partials', 'games.html')) {
+      } else if (file === path.join(root, 'partials', 'games.html') && !body.includes('Barnaby’s woodland world')) {
         body = Buffer.from(adventureShowcase('panel-title'));
       }
       // Keep local test visits out of production analytics.

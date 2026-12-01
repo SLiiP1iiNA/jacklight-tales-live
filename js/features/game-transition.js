@@ -13,7 +13,7 @@ export function initGameTransition() {
   });
 
   document.addEventListener("click", async event => {
-    const link = event.target.closest("a[data-game-launch]");
+    const link = event.target.closest("a[data-game-launch], button[data-game-launch]");
     if (!link || travelling || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
     }
@@ -55,7 +55,7 @@ export function initGameTransition() {
     }
 
     navigationTimer = window.setTimeout(() => {
-      window.location.href = link.href;
+      window.location.href = link.href || new URL(link.dataset.gameUrl, document.baseURI).href;
     }, reduceMotion ? 40 : 620);
   });
 }

@@ -35,7 +35,7 @@ export const siteConfig = {
     watch: "partials/watch.html?v=20261129-new-channel",
     listen: "partials/listen.html",
     explore: "partials/explore.html",
-    games: "partials/games.html?v=20261112-private-christmas",
+    games: "partials/games.html?v=20261201-christmas",
     grownups: "partials/grownups.html",
   },
 
