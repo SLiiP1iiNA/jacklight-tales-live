@@ -147,8 +147,8 @@
 
 
 <script>
-// Private gateway preview only: ordinary and public Woodland visits stay unchanged.
-if (['localhost','127.0.0.1','[::1]'].includes(location.hostname) && new URLSearchParams(location.search).get('from') === 'whispering-woods') {
+// Return to the village only when the player arrived through its gateway.
+if (new URLSearchParams(location.search).get('from') === 'whispering-woods') {
   const gateway = '../Christmas-Colouring-Village/';
   const home = document.querySelector('.game-home-link');
   home.href = gateway; home.lastElementChild.textContent = 'Back to our woodland world';

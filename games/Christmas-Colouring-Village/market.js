@@ -365,7 +365,7 @@ function openPaint(type,slot=null,value=null){
  edit={type,slot};art=clone(value||(slot?(state.edits[slot]?.art||state.placements[slot]?.art):null)||state.drafts[type]||blank());undo=[];redo=[];stroke=null;
  $('#paint-title').textContent=defs[type].name;
  $('.paint-heading p').textContent=slot==='lantern'?'Try new colours, then hang your lantern back outside.':slot==='window'?'Try new colours for your window star.':type==='lantern'?'Choose a colour, then touch your lantern.':type==='window'?'Make a wooden star for our window.':'Make something lovely for our tree.';
- $('#finish').textContent=type==='lantern'?'Finish my lantern':slot?.startsWith('tree')?'Put it back on the tree':slot==='lantern'?'Hang it back outside':defs[type].finish;
+ $('#finish').textContent=type==='lantern'?'Light my lantern':slot?.startsWith('tree')?'Put it back on the tree':slot==='lantern'?'Hang it back outside':defs[type].finish;
  syncPalette(true);renderPaint();openDialog('paint-dialog');paintActions=0;paintCue=slot?'edit_creation':pictureCues[type];introCue=slot?null:paintCue;readCue(paintCue);if(!storageOK)readCue('saving_unavailable',{once:true});
  if(type==='lantern'&&origin&&!calm&&!light){
   const target=$('#drawing').getBoundingClientRect();$('#drawing').inert=true;
@@ -571,6 +571,7 @@ function topDialog(){return [...document.querySelectorAll('dialog[open]')].at(-1
 function currentCue(){
  const d=topDialog();
  if(d?.id==='activities-dialog'||d?.id==='settings-dialog')return null;
+ if(d?.id==='lantern-review')return 'encouragement';
  if(activeCue&&luna.isPlaying())return activeCue;
  return d?({ 'places-dialog':'paths_menu','activities-dialog':'village_tree','paint-dialog':paintCue,'reset-dialog':'start_again','export-dialog':'save_picture','luna-help-dialog':helpCue }[d.id]||sceneCue):sceneCue;
 }
