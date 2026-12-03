@@ -2,7 +2,7 @@ export function initBooks() {
   const nav = document.querySelector('.site-nav');
   document.addEventListener('jacklight:panel-opening', ({detail}) => {
     nav?.querySelectorAll('[data-panel]').forEach(button => {
-      if (button.dataset.panel === detail.panelName) button.setAttribute('aria-current', 'page');
+      if (button.dataset.panel === detail.panelName && (!button.dataset.panelSection || button.dataset.panelSection === detail.trigger?.dataset.panelSection)) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
   });

@@ -5,3 +5,9 @@ exclude:
   - games/Christmas-Colouring-Village/CHRISTMAS_IMAGE_MASTER_PROMPTS.txt
   - games/Christmas-Colouring-Village/CHRISTMAS_LUNA_RECORDING_SCRIPT.txt
   - games/Christmas-Colouring-Village/assets/reference
+  - tools
+  - LOCAL-TEST-README.md
+  - DEPLOY-THIS-FOLDER.txt
+  - JackLight-Tales.code-workspace
+  - games/woodland-search/source-artwork
+  - games/woodland-search/planning

@@ -6137,31 +6137,6 @@ body.entrance-active {
   .storybook-body .woodland-map .map-stop--games { top: 84%; }
 }
 
-/* Keep the entrance to the map compact and its destinations evenly spaced. */
-.storybook-body .map-heading--home { margin: clamp(1.25rem, 3vw, 2.5rem) auto 1.25rem; }
-.storybook-body .home-compass__intro { gap: .65rem; }
-.storybook-body .home-compass__intro h1 { max-width: none; margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; }
-.storybook-body .home-compass__intro > p:last-child { margin: 0; }
-.storybook-body .site-nav { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; }
-.storybook-body .site-nav > button { width: 100%; min-height: 44px; justify-content: center; padding: .65rem .5rem; }
-.storybook-body .woodland-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); align-items: center; justify-items: center; gap: 1.25rem; padding: clamp(1rem, 4vw, 3.5rem); min-height: 30rem; }
-.storybook-body .woodland-map .map-stop { position: relative; inset: auto; width: min(100%, 20rem); max-width: 100%; flex-direction: row; text-align: left; transform: translateY(1rem); }
-.storybook-body .woodland-map.is-ready .map-stop { transform: none; }
-.storybook-body .woodland-map .map-stop__sign { flex: 1; min-width: 0; min-height: 5rem; display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere; }
-.storybook-body .woodland-map .map-stop--games { grid-column: 1 / -1; }
-@media (max-width: 58rem) {
-  .storybook-body .site-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (max-width: 44rem) {
-  .storybook-body .woodland-map { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(5, 1fr); aspect-ratio: auto; min-height: 36rem; gap: 1rem; padding: 1.25rem; }
-  .storybook-body .woodland-map .map-stop { width: min(100%, 22rem); }
-  .storybook-body .woodland-map .map-stop__sign { min-height: 4.5rem; }
-  .storybook-body .site-nav > button { font-size: .75rem; padding: .6rem .25rem; }
-}
-@media (max-width: 23rem) {
-  .storybook-body .site-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 /* Source: css/features/image-protection.css */
 /* Keep image artwork from being casually dragged or long-pressed as a save target. */
 main img,
@@ -6901,3 +6876,39 @@ a.cinema-room__support {
 @media (prefers-reduced-motion: reduce) {
   .map-stop__marker, .map-stop__marker::after { animation: none; }
 }
+
+/* Source: css/features/books.css */
+/* Official book artwork retains its trim and panoramic proportions. */
+.books-room{color:#fff5de;line-height:1.65}
+.book-cover img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;box-shadow:8px 12px 28px #0007;border:1px solid #f3db9b44;border-radius:3px}
+.books-room h2{font-size:clamp(30px,4vw,52px);font-weight:500;line-height:1.1;margin:0 0 18px}
+.books-room p{max-width:66ch}
+.book-purchase-note{display:block;font:13px/1.5 Arial,sans-serif;color:#e2d9c2;margin-top:14px}
+.book-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.book-actions .story-button{white-space:normal;text-align:center}
+.books-room{max-width:1120px;margin:auto;min-width:0}
+.books-intro{max-width:760px;margin-bottom:40px}
+.book-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(25px,5vw,60px);align-items:center;padding-bottom:45px}
+.book-cover{padding:15px;background:radial-gradient(ellipse,#b38c3833,transparent 70%)}
+.books-room h3{font-weight:500;font-size:clamp(26px,3vw,38px);line-height:1.2;margin:0 0 20px}
+.book-details{padding-left:20px;color:#f1d797;margin:24px 0}
+.book-peek,.book-beginnings{border-top:1px solid #dcb86455;padding:36px 0;margin-top:12px}
+.book-spreads{display:grid;gap:24px;margin-top:28px}
+.book-spread{display:block;padding:0;background:#102c23;border:1px solid #dcb86466;border-radius:12px;overflow:hidden;color:#fff5de;text-align:left;cursor:pointer;width:100%}
+.book-spread img{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:contain}
+.book-spread>span{display:flex;justify-content:space-between;gap:12px;padding:15px 20px;font:18px Georgia,serif}
+.book-spread small{font:12px/1.6 Arial,sans-serif;color:#efd39c}
+.book-lightbox{width:min(1500px,96vw);max-width:96vw;max-height:94vh;padding:16px;background:#102d24;color:#fff5de;border:1px solid #dbbd7e;border-radius:12px;overflow:auto}
+.book-lightbox::backdrop{background:#03120ee8}
+.book-lightbox img{display:block;width:100%;height:auto;margin-top:12px}
+.book-preview-close{display:block;margin-left:auto;min-height:44px;padding:10px 16px;cursor:pointer;background:#efd39c;color:#15382c;border:0;border-radius:24px}
+.book-lightbox p,.book-lightbox a{font:14px/1.6 Arial,sans-serif;color:#efd39c}
+.site-nav button[aria-current=page]{background:#e8c982!important;color:#17382c!important}
+.books-room button:focus-visible,.books-room a:focus-visible{outline:3px solid #ffe39d;outline-offset:4px}
+@media(max-width:700px){.book-feature{grid-template-columns:1fr}.book-cover{max-width:360px;margin:auto}.book-spread>span{display:block;font-size:17px}.book-spread small{display:block}.books-intro{margin-bottom:24px}.book-lightbox{padding:10px}.book-actions .story-button{flex:1 1 180px}}
+
+/* Source: css/features/games-gateway.css */
+.games-path--christmas .games-path__media{min-height:300px;aspect-ratio:1.6}
+.games-path--christmas .games-path__scene{width:100%;height:100%;object-fit:cover;filter:none;transform:none;opacity:1}
+.games-path--christmas .games-path__copy .games-world-note{font-size:.8rem;color:#d5c69d;margin:1rem 0 0}
+@media(max-width:700px){.games-path--christmas .games-path__media{min-height:0;aspect-ratio:1.6}}

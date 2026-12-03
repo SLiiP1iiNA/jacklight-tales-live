@@ -36,5 +36,8 @@ function bundle(sources, outputDir, prefix, htmlFile, linkPattern) {
 const main = fs.readFileSync(path.join(root, 'css/main.css'), 'utf8');
 const sources = [...main.matchAll(/@import url\("(.+?)"\);/g)].map(m => path.posix.normalize('css/' + m[1].split('?')[0]));
 bundle(sources, 'css', 'site.bundle', 'index.html', /<link rel="stylesheet" href="css\/(?:main\.css[^"\s]*|site\.bundle\.[^"\s]+)">/g);
+if (!process.argv.includes('--site-only')) {
 const gameDir = 'games/woodland-search';
 bundle(['tokens','base','desktop','tablet','phone-portrait','phone-landscape','celebration','welcome','polish'].map(n => `${gameDir}/${n}.css`), gameDir, 'game.bundle', `${gameDir}/index.html`, /<link rel="stylesheet" href="(?:tokens|base|desktop|tablet|phone-portrait|phone-landscape|celebration|welcome|game\.bundle\.[^".]+)\.css[^"\s]*">/g);
+
+}

@@ -1,4 +1,4 @@
-import { initBooks } from "./features/books.js";
+import { initBooks } from "./features/books.js?v=20261203-cleanup";
 import { siteConfig } from "./config/site.config.js?v=20261201-christmas";
 import { applySiteConfig } from "./core/apply-config.js";
 import { initPanelRouter } from "./core/panel-router.js?v=20261130-books";
